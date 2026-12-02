@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
 import type { Car } from "../data/cars";
-import { carTypeLabels } from "../data/cars";
+import { carTypeLabels, cityLabels } from "../data/cars";
 import { formatEGP, formatRating } from "../lib/format";
 import { CarIllustration } from "./CarIllustration";
 import {
   IconArrowLeft,
   IconFuel,
   IconGear,
+  IconMapPin,
   IconStar,
   IconUsers,
 } from "./Icons";
@@ -52,6 +53,10 @@ export function CarCard({ car, to }: CarCardProps) {
               : car.fuel === "diesel"
                 ? "ديزل"
                 : "هجين"}
+          </span>
+          <span>
+            <IconMapPin />
+            {cityLabels[car.city]}
           </span>
         </div>
 
