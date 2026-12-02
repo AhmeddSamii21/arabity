@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { Link } from "react-router-dom";
 import type { Car } from "../data/cars";
@@ -31,6 +31,9 @@ interface BookingWidgetProps {
 }
 
 const PHONE_PATTERN = /^01\d{9}$/;
+const DATE_ERROR = "تاريخ العودة يجب أن يكون بعد تاريخ الاستلام.";
+const NAME_ERROR = "اكتب اسمك بالكامل (3 أحرف على الأقل).";
+const PHONE_ERROR = "رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01.";
 
 function getInitialDates(pickup?: string, returnDate?: string) {
   const today = todayISO();
@@ -69,21 +72,32 @@ export function BookingWidget({
   const discount = days >= 7 ? Math.round(subtotal * 0.1) : 0;
   const total = subtotal - discount;
 
+  useEffect(() => {
+    if (!error) return;
+    if (
+      (error === DATE_ERROR && datesValid) ||
+      (error === NAME_ERROR && customerName.trim().length >= 3) ||
+      (error === PHONE_ERROR && PHONE_PATTERN.test(phone))
+    ) {
+      setError(null);
+    }
+  }, [customerName, datesValid, error, phone]);
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     if (!datesValid) {
-      setError("تاريخ العودة يجب أن يكون بعد تاريخ الاستلام.");
+      setError(DATE_ERROR);
       return;
     }
 
     if (customerName.trim().length < 3) {
-      setError("اكتب اسمك بالكامل (3 أحرف على الأقل).");
+      setError(NAME_ERROR);
       return;
     }
 
     if (!PHONE_PATTERN.test(phone)) {
-      setError("رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01.");
+      setError(PHONE_ERROR);
       return;
     }
 
@@ -216,7 +230,7 @@ export function BookingWidget({
 
         {!datesValid && (
           <p className="inline-warning">
-            تاريخ العودة يجب أن يكون بعد تاريخ الاستلام.
+            {DATE_ERROR}
           </p>
         )}
 

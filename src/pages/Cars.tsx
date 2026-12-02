@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { CarCard } from "../components/CarCard";
 import {
@@ -22,6 +22,15 @@ import { formatEGP, formatNumber } from "../lib/format";
 
 const MAX_PRICE = 5000;
 const MIN_PRICE = 1000;
+const PRICE_STEP = 100;
+
+function parseMaxPrice(value: string | null): number {
+  if (value === null) return MAX_PRICE;
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed)) return MAX_PRICE;
+  const clamped = Math.min(MAX_PRICE, Math.max(MIN_PRICE, parsed));
+  return Math.round(clamped / PRICE_STEP) * PRICE_STEP;
+}
 
 function parseType(value: string | null): CarType | "" {
   return carTypes.includes(value as CarType) ? (value as CarType) : "";
@@ -39,9 +48,17 @@ export function Cars() {
   const [searchParams, setSearchParams] = useSearchParams();
   const type = parseType(searchParams.get("type"));
   const city = parseCity(searchParams.get("city"));
+  const maxPrice = parseMaxPrice(searchParams.get("maxPrice"));
   const [transmission, setTransmission] = useState<Transmission | "">("");
-  const [maxPrice, setMaxPrice] = useState(MAX_PRICE);
   const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    const rawMaxPrice = searchParams.get("maxPrice");
+    if (rawMaxPrice === null || rawMaxPrice === String(maxPrice)) return;
+    const next = new URLSearchParams(searchParams);
+    next.set("maxPrice", String(maxPrice));
+    setSearchParams(next, { replace: true });
+  }, [maxPrice, searchParams, setSearchParams]);
 
   const pickupDate = searchParams.get("pickup");
   const returnDate = searchParams.get("return");
@@ -89,10 +106,19 @@ export function Cars() {
     setSearchParams(next, { replace: true });
   }
 
+  function updateMaxPrice(value: number) {
+    const next = new URLSearchParams(searchParams);
+    if (value >= MAX_PRICE) {
+      next.delete("maxPrice");
+    } else {
+      next.set("maxPrice", String(value));
+    }
+    setSearchParams(next, { replace: true });
+  }
+
   function resetFilters() {
     setQuery("");
     setTransmission("");
-    setMaxPrice(MAX_PRICE);
     const next = new URLSearchParams();
     if (pickupDate) next.set("pickup", pickupDate);
     if (returnDate) next.set("return", returnDate);
@@ -207,7 +233,7 @@ export function Cars() {
                 max={MAX_PRICE}
                 step={100}
                 value={maxPrice}
-                onChange={(event) => setMaxPrice(Number(event.target.value))}
+                onChange={(event) => updateMaxPrice(Number(event.target.value))}
                 aria-label="أقصى سعر لليوم"
               />
               <div className="range-scale">
