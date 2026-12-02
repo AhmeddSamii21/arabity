@@ -20,13 +20,25 @@ export function MyBookings() {
   const [bookings, setBookings] = useState(() => getBookings());
 
   function handleCancel(id: string, carName: string) {
-    const confirmed = window.confirm(
-      `متأكد إنك عايز تلغي حجز ${carName}؟ مش هتقدر ترجّعه بعد كده.`,
+    console.log("Cancel clicked for booking:", id, carName);
+    const confirmed = confirm(
+      `متأكد إنك عايز تلغي حجز ${carName}؟\n\nمتنساش إنك مش هتقدر ترجّعه بعد كده.`,
     );
-    if (!confirmed) return;
+    if (!confirmed) {
+      console.log("User cancelled");
+      return;
+    }
 
+    console.log("Proceeding with deletion");
+    // Remove from localStorage
     deleteBooking(id);
-    setBookings((current) => current.filter((booking) => booking.id !== id));
+    // Update state to trigger re-render
+    setBookings((current) => {
+      const filtered = current.filter((booking) => booking.id !== id);
+      console.log("Filtered bookings:", filtered);
+      return filtered;
+    });
+    console.log("Booking deleted successfully");
   }
 
   return (
@@ -158,9 +170,16 @@ export function MyBookings() {
                         <button
                           type="button"
                           className="booking-cancel"
-                          onClick={() =>
-                            handleCancel(booking.id, booking.carName)
-                          }
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            console.log("Button clicked for booking:", booking.id);
+                            handleCancel(booking.id, booking.carName);
+                          }}
+                          onContextMenu={(e) => {
+                            e.preventDefault();
+                            console.log("Right-click on cancel button for booking:", booking.id);
+                          }}
                         >
                           <IconTrash />
                           إلغاء الحجز
