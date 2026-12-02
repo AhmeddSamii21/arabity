@@ -20,25 +20,13 @@ export function MyBookings() {
   const [bookings, setBookings] = useState(() => getBookings());
 
   function handleCancel(id: string, carName: string) {
-    console.log("Cancel clicked for booking:", id, carName);
     const confirmed = confirm(
       `متأكد إنك عايز تلغي حجز ${carName}؟\n\nمتنساش إنك مش هتقدر ترجّعه بعد كده.`,
     );
-    if (!confirmed) {
-      console.log("User cancelled");
-      return;
-    }
+    if (!confirmed) return;
 
-    console.log("Proceeding with deletion");
-    // Remove from localStorage
     deleteBooking(id);
-    // Update state to trigger re-render
-    setBookings((current) => {
-      const filtered = current.filter((booking) => booking.id !== id);
-      console.log("Filtered bookings:", filtered);
-      return filtered;
-    });
-    console.log("Booking deleted successfully");
+    setBookings((current) => current.filter((booking) => booking.id !== id));
   }
 
   return (
@@ -173,12 +161,7 @@ export function MyBookings() {
                           onClick={(e) => {
                             e.preventDefault();
                             e.stopPropagation();
-                            console.log("Button clicked for booking:", booking.id);
                             handleCancel(booking.id, booking.carName);
-                          }}
-                          onContextMenu={(e) => {
-                            e.preventDefault();
-                            console.log("Right-click on cancel button for booking:", booking.id);
                           }}
                         >
                           <IconTrash />
