@@ -218,3 +218,183 @@ export function IconWallet(props: IconProps) {
     </svg>
   );
 }
+
+export function IconPercent(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M19 5 5 19" />
+      <circle cx="7.2" cy="7.2" r="2.4" />
+      <circle cx="16.8" cy="16.8" r="2.4" />
+    </svg>
+  );
+}
+
+export function IconSnowflake(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17" />
+      <path d="m9.2 3.4 2.8 2.6 2.8-2.6M9.2 20.6l2.8-2.6 2.8 2.6" />
+      <path d="m4.6 9.8 3.5-.7-.7-3.5M19.4 14.2l-3.5.7.7 3.5M19.4 9.8l-3.5-.7.7-3.5M4.6 14.2l3.5.7-.7 3.5" />
+    </svg>
+  );
+}
+
+export function IconScreen(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="3" y="4" width="18" height="12" rx="2.4" />
+      <path d="M9 20h6M12 16v4" />
+      <path d="M7.5 8.5h5M7.5 11.5h2.5" />
+      <path d="M16.3 9.6h.01M18 11.4h.01" />
+    </svg>
+  );
+}
+
+export function IconCamera(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M3 8.6A2.6 2.6 0 0 1 5.6 6h1.7l1.2-2h7l1.2 2h1.7A2.6 2.6 0 0 1 21 8.6v8A2.6 2.6 0 0 1 18.4 19H5.6A2.6 2.6 0 0 1 3 16.6Z" />
+      <circle cx="12" cy="12.3" r="3.4" />
+      <path d="M17.8 9.2h.01" />
+    </svg>
+  );
+}
+
+export function IconBluetooth(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M7 8l10 8-5 5V3l5 5L7 16" />
+    </svg>
+  );
+}
+
+export function IconParkingSensor(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M4 11.5a8 8 0 0 1 16 0" />
+      <path d="M7.2 11.5a4.8 4.8 0 0 1 9.6 0" />
+      <circle cx="12" cy="14.6" r="2" />
+      <path d="M6 19h12" />
+    </svg>
+  );
+}
+
+export function IconCruise(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M4 18a8 8 0 1 1 16 0" />
+      <path d="m12 14 4.4-4.4" />
+      <circle cx="12" cy="14" r="1.6" />
+      <path d="M8 2.8 6 5.2M16 2.8l2 2.4" />
+    </svg>
+  );
+}
+
+export function IconUsb(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M12 21V4" />
+      <path d="m9 7 3-3 3 3" />
+      <path d="m8 12 4-2.5 4 2.5" />
+      <circle cx="8" cy="13.4" r="1.5" />
+      <rect x="14.4" y="13.6" width="3.2" height="3.2" rx="0.7" />
+      <path d="M12 18H9.5A1.5 1.5 0 0 1 8 16.5v-1.6" />
+    </svg>
+  );
+}
+
+export function IconSeat(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M7 4.5A2.5 2.5 0 0 1 9.5 2h1A2.5 2.5 0 0 1 13 4.5V10H7Z" />
+      <path d="M5.5 10h8a3 3 0 0 1 3 3v2.5h-11Z" />
+      <path d="M5.5 15.5V20M16.5 15.5V20M8.5 20h8" />
+    </svg>
+  );
+}
+
+export function IconSunroof(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M3 14.5 5.6 7A3 3 0 0 1 8.4 5h7.2a3 3 0 0 1 2.8 2l2 7.5" />
+      <rect x="7" y="8.6" width="10" height="3.9" rx="1" />
+      <path d="M3 14.5h18v3.2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+    </svg>
+  );
+}
+
+export function IconSteering(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="3" />
+      <path d="M3 12h6M15 12h6M12 15v6" />
+    </svg>
+  );
+}
+
+export function IconLeaf(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M20 4C10.5 4 4 9 4 16a4 4 0 0 0 4 4c7 0 12-6.5 12-16Z" />
+      <path d="M4 20c4.2-4.3 8.4-7.1 13.4-9.1" />
+    </svg>
+  );
+}
+
+export function IconAwd(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <circle cx="6" cy="6" r="2.2" />
+      <circle cx="18" cy="6" r="2.2" />
+      <circle cx="6" cy="18" r="2.2" />
+      <circle cx="18" cy="18" r="2.2" />
+      <path d="M8.2 6h7.6M6 8.2v7.6M18 8.2v7.6M8.2 18h7.6" />
+    </svg>
+  );
+}
+
+export function IconSound(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M4 9.5v5h4l5 4.2V5.3L8 9.5Z" />
+      <path d="M16.6 9.2a4 4 0 0 1 0 5.6M19.2 6.6a7.6 7.6 0 0 1 0 10.8" />
+    </svg>
+  );
+}
+
+export function IconLight(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M9.2 18h5.6M10.4 21h3.2" />
+      <path d="M12 3a6 6 0 0 0-3.5 10.9c.8.6 1.5 1.3 1.5 2.1h4c0-.8.7-1.5 1.5-2.1A6 6 0 0 0 12 3Z" />
+    </svg>
+  );
+}
+
+export function IconPhoneConnect(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="7" y="2.2" width="10" height="19.6" rx="2.6" />
+      <path d="M10.4 19.2h3.2" />
+      <path d="m10.4 7.8 4 2.6-4 2.6Z" />
+    </svg>
+  );
+}
+
+export function IconTrash(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M4 7h16M9 7V4h6v3M6.5 7l.9 12.5h9.2L17.5 7" />
+      <path d="M10.2 11v5M13.8 11v5" />
+    </svg>
+  );
+}
+
+export function IconClose(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M6 6l12 12M18 6 6 18" />
+    </svg>
+  );
+}

@@ -52,6 +52,11 @@ export function saveBooking(booking: Booking): void {
   );
 }
 
+export function deleteBooking(id: string): void {
+  const bookings = getBookings().filter((booking) => booking.id !== id);
+  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+}
+
 export function createBookingId(): string {
   const random = Math.random().toString(36).slice(2, 7).toUpperCase();
   return `AR-${Date.now().toString(36).slice(-5).toUpperCase()}${random}`;

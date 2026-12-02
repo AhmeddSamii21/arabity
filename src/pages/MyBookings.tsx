@@ -8,14 +8,26 @@ import {
   IconClipboard,
   IconPhone,
   IconShield,
+  IconTrash,
+  IconUsers,
 } from "../components/Icons";
 import { cityLabels, getCarById } from "../data/cars";
-import { getBookings } from "../lib/bookings";
+import { deleteBooking, getBookings } from "../lib/bookings";
 import { formatArabicDate } from "../lib/dates";
 import { formatDays, formatEGP } from "../lib/format";
 
 export function MyBookings() {
-  const [bookings] = useState(() => getBookings());
+  const [bookings, setBookings] = useState(() => getBookings());
+
+  function handleCancel(id: string, carName: string) {
+    const confirmed = window.confirm(
+      `متأكد إنك عايز تلغي حجز ${carName}؟ مش هتقدر ترجّعه بعد كده.`,
+    );
+    if (!confirmed) return;
+
+    deleteBooking(id);
+    setBookings((current) => current.filter((booking) => booking.id !== id));
+  }
 
   return (
     <>
@@ -79,12 +91,13 @@ export function MyBookings() {
                             <h2>{booking.carName}</h2>
                             {car && (
                               <span className="booking-city">
-                                الاستلام من {cityLabels[car.city]}
+                                الاستلام من {cityLabels[car.city]} · {car.year}
                               </span>
                             )}
                           </div>
-                          <span className="booking-id" dir="ltr">
-                            {booking.id}
+                          <span className="booking-id">
+                            <span>رقم الحجز</span>
+                            <strong dir="ltr">{booking.id}</strong>
                           </span>
                         </div>
 
@@ -96,7 +109,10 @@ export function MyBookings() {
                               {formatArabicDate(booking.pickupDate)}
                             </strong>
                           </div>
-                          <span className="booking-date-arrow" aria-hidden="true">
+                          <span
+                            className="booking-date-arrow"
+                            aria-hidden="true"
+                          >
                             <IconArrowLeft />
                           </span>
                           <div className="booking-date">
@@ -109,8 +125,14 @@ export function MyBookings() {
                         </div>
 
                         <div className="booking-facts">
-                          <span>{formatDays(booking.days)}</span>
-                          <span>باسم {booking.customerName}</span>
+                          <span>
+                            <IconCalendar />
+                            المدة: {formatDays(booking.days)}
+                          </span>
+                          <span>
+                            <IconUsers />
+                            باسم {booking.customerName}
+                          </span>
                           <span dir="ltr">
                             <IconPhone />
                             {booking.phone}
@@ -118,18 +140,31 @@ export function MyBookings() {
                         </div>
                       </div>
 
-                      <div className="booking-card-total">
-                        <span>الإجمالي</span>
-                        <strong>{formatEGP(booking.total)}</strong>
-                        {booking.discount > 0 ? (
-                          <span className="discount-note">
-                            شامل خصم 10%
-                          </span>
-                        ) : (
-                          <span className="discount-note muted">
-                            {formatEGP(booking.pricePerDay)} / يوم
-                          </span>
-                        )}
+                      <div className="booking-card-side">
+                        <div className="booking-card-total">
+                          <span>الإجمالي</span>
+                          <strong>{formatEGP(booking.total)}</strong>
+                          {booking.discount > 0 ? (
+                            <span className="discount-note">
+                              شامل خصم {formatEGP(booking.discount)}
+                            </span>
+                          ) : (
+                            <span className="discount-note muted">
+                              {formatEGP(booking.pricePerDay)} / يوم
+                            </span>
+                          )}
+                        </div>
+
+                        <button
+                          type="button"
+                          className="booking-cancel"
+                          onClick={() =>
+                            handleCancel(booking.id, booking.carName)
+                          }
+                        >
+                          <IconTrash />
+                          إلغاء الحجز
+                        </button>
                       </div>
                     </article>
                   );

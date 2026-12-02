@@ -125,14 +125,21 @@ export function BookingWidget({
 
   if (confirmedBooking) {
     return (
-      <aside className="booking-widget booking-success" aria-live="polite">
-        <span className="success-icon">
-          <IconCheckCircle />
-        </span>
-        <h3>تم تسجيل الحجز</h3>
-        <p className="success-text">
-          كل التفاصيل محفوظة في حجوزاتك على هذا الجهاز.
-        </p>
+      <aside
+        className="booking-widget booking-success"
+        aria-live="polite"
+        aria-label="تأكيد الحجز"
+      >
+        <div className="success-hero">
+          <span className="success-icon">
+            <IconCheckCircle />
+          </span>
+          <span className="success-eyebrow">خطوة أخيرة وخلصت</span>
+          <h3>تم تسجيل الحجز</h3>
+          <p className="success-text">
+            كل التفاصيل محفوظة في حجوزاتك على هذا الجهاز.
+          </p>
+        </div>
 
         <div className="booking-reference">
           <span>رقم الحجز</span>
@@ -156,6 +163,18 @@ export function BookingWidget({
             <dt>المدة</dt>
             <dd>{formatDays(confirmedBooking.days)}</dd>
           </div>
+          <div>
+            <dt>الاسم</dt>
+            <dd>{confirmedBooking.customerName}</dd>
+          </div>
+          <div>
+            <dt>الموبايل</dt>
+            <dd dir="ltr">{confirmedBooking.phone}</dd>
+          </div>
+          <div>
+            <dt>الإجمالي الفرعي</dt>
+            <dd>{formatEGP(confirmedBooking.subtotal)}</dd>
+          </div>
           {confirmedBooking.discount > 0 && (
             <div className="discount-row">
               <dt>خصم 10%</dt>
@@ -175,15 +194,19 @@ export function BookingWidget({
         <Link to="/cars" className="btn btn-ghost btn-block">
           تصفح سيارات أخرى
         </Link>
+        <p className="booking-note">بيانات تجريبية — لا يتم تحصيل أي مبلغ.</p>
       </aside>
     );
   }
 
   return (
-    <aside className="booking-widget">
+    <aside className="booking-widget" aria-label="نموذج حجز السيارة">
       <div className="booking-widget-head">
-        <div>
-          <span className="widget-eyebrow">احجز في دقيقة</span>
+        <div className="widget-title">
+          <span className="widget-eyebrow">
+            <span className="widget-live-dot" aria-hidden="true" />
+            احجز في دقيقة
+          </span>
           <h3>احجز هذه السيارة</h3>
         </div>
         <div className="widget-price">
@@ -228,11 +251,7 @@ export function BookingWidget({
           </label>
         </div>
 
-        {!datesValid && (
-          <p className="inline-warning">
-            {DATE_ERROR}
-          </p>
-        )}
+        {!datesValid && <p className="inline-warning">{DATE_ERROR}</p>}
 
         <div className="booking-summary">
           <div>
