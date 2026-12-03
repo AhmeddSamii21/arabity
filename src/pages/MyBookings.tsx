@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { CarIllustration } from "../components/CarIllustration";
 import {
@@ -12,21 +13,30 @@ import {
   IconUsers,
 } from "../components/Icons";
 import { cityLabels, getCarById } from "../data/cars";
-import { deleteBooking, getBookings } from "../lib/bookings";
+import { deleteBooking, getBookings, type Booking } from "../lib/bookings";
 import { formatArabicDate } from "../lib/dates";
 import { formatDays, formatEGP } from "../lib/format";
 
 export function MyBookings() {
   const [bookings, setBookings] = useState(() => getBookings());
+  const [cancelTarget, setCancelTarget] = useState<Booking | null>(null);
 
-  function handleCancel(id: string, carName: string) {
-    const confirmed = confirm(
-      `متأكد إنك عايز تلغي حجز ${carName}؟\n\nمتنساش إنك مش هتقدر ترجّعه بعد كده.`,
+  useEffect(() => {
+    if (!cancelTarget) return;
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setCancelTarget(null);
+    }
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [cancelTarget]);
+
+  function confirmCancel() {
+    if (!cancelTarget) return;
+    deleteBooking(cancelTarget.id);
+    setBookings((current) =>
+      current.filter((booking) => booking.id !== cancelTarget.id),
     );
-    if (!confirmed) return;
-
-    deleteBooking(id);
-    setBookings((current) => current.filter((booking) => booking.id !== id));
+    setCancelTarget(null);
   }
 
   return (
@@ -161,7 +171,7 @@ export function MyBookings() {
                           onClick={(e) => {
                             e.preventDefault();
                             e.stopPropagation();
-                            handleCancel(booking.id, booking.carName);
+                            setCancelTarget(booking);
                           }}
                         >
                           <IconTrash />
@@ -183,6 +193,52 @@ export function MyBookings() {
           )}
         </div>
       </section>
+
+      {cancelTarget &&
+        createPortal(
+          <div
+            className="cancel-dialog-overlay"
+            onClick={(event) => {
+              if (event.target === event.currentTarget) setCancelTarget(null);
+            }}
+          >
+            <div
+              className="cancel-dialog"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="cancel-dialog-title"
+              aria-describedby="cancel-dialog-text"
+            >
+              <span className="cancel-dialog-icon" aria-hidden="true">
+                <IconTrash />
+              </span>
+              <h2 id="cancel-dialog-title">إلغاء الحجز</h2>
+              <p id="cancel-dialog-text">
+                متأكد إنك عايز تلغي حجز {cancelTarget.carName}؟
+                <br />
+                متنساش إنك مش هتقدر ترجّعه بعد كده.
+              </p>
+              <div className="cancel-dialog-actions">
+                <button
+                  type="button"
+                  className="btn btn-ghost"
+                  autoFocus
+                  onClick={() => setCancelTarget(null)}
+                >
+                  تراجع
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-danger"
+                  onClick={confirmCancel}
+                >
+                  تأكيد الإلغاء
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
     </>
   );
 }

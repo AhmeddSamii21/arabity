@@ -4592,6 +4592,85 @@ input[type="range"]::-moz-range-thumb {
   height: 14px;
 }
 
+.btn-danger {
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(184, 57, 57, 0.18);
+}
+
+.btn-danger:hover {
+  background: #a02f2f;
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(184, 57, 57, 0.26);
+}
+
+.btn-danger:active {
+  transform: translateY(0);
+}
+
+.cancel-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(11, 28, 46, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.cancel-dialog {
+  width: min(420px, 100%);
+  padding: 26px 24px 22px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 60px rgba(11, 28, 46, 0.28);
+  text-align: center;
+}
+
+.cancel-dialog-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.cancel-dialog-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.cancel-dialog h2 {
+  margin: 0 0 8px;
+  color: var(--navy-900);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.cancel-dialog p {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+
+.cancel-dialog-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.cancel-dialog-actions .btn {
+  flex: 1;
+  padding-inline: 12px;
+}
+
 /* ---------- Phase 3: Responsive ---------- */
 
 @media (max-width: 1100px) {
